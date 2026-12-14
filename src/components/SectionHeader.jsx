@@ -1,0 +1,27 @@
+import { motion } from 'framer-motion';
+
+export default function SectionHeader({ eyebrow, heading, subtitle, accent = 'blue' }) {
+  const eyebrowColor = accent === 'orange' ? 'text-[#FF7A2F]' : 'text-blue-400';
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
+      className="max-w-2xl space-y-3"
+    >
+      <p className={`font-mono text-xs uppercase tracking-[0.18em] ${eyebrowColor}`}>
+        {eyebrow}
+      </p>
+      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] text-white">
+        {heading}
+      </h2>
+      {subtitle && (
+        <p className="text-sm sm:text-base leading-relaxed text-zinc-400">
+          {subtitle}
+        </p>
+      )}
+    </motion.div>
+  );
+}

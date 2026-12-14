@@ -1,0 +1,89 @@
+import { motion } from 'framer-motion';
+import { Code2, Compass, Cpu } from 'lucide-react';
+import { portfolioData } from '../data/portfolioData';
+import SectionHeader from './SectionHeader';
+
+const HIGHLIGHT_ICONS = [Compass, Cpu, Code2];
+
+export default function About() {
+  const { about, personal } = portfolioData;
+
+  return (
+    <section
+      id="about"
+      className="relative py-24 sm:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#120804] to-[#07080C] overflow-hidden"
+    >
+      {/* Subtle Warm Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-20 -left-24 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,107,26,0.12),transparent_70%)] blur-3xl"
+      />
+
+      <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
+        <SectionHeader eyebrow={about.eyebrow} heading={about.heading} accent="orange" />
+
+        <div className="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Narrative Bio */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="lg:col-span-7 space-y-5 text-[15px] sm:text-base leading-[1.78] text-zinc-300"
+          >
+            {about.paragraphs.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+
+            {/* Quick Tech Context Strip */}
+            <div className="pt-4 border-t border-orange-500/[0.12] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-zinc-300">
+              <span>
+                <span className="text-[#FF8A47]/80">BASE:</span> {personal.location}
+              </span>
+              <span>
+                <span className="text-[#FF8A47]/80">DISCIPLINE:</span> {personal.studentLabel}
+              </span>
+              <span>
+                <span className="text-[#FF8A47]/80">STACK:</span> HTML5 · CSS3 · Tailwind · PHP · Python
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Structured Highlights */}
+          <div className="lg:col-span-5 space-y-4">
+            {about.highlights.map((item, idx) => {
+              const Icon = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length];
+              return (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: 'easeOut' }}
+                  className="group relative overflow-hidden rounded-3xl border border-orange-500/15 bg-gradient-to-br from-[#1C0E08]/75 via-[#120905]/80 to-[#0A0604]/90 p-5 sm:p-6 backdrop-blur-xl shadow-[0_18px_45px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF7A2F]/40 hover:shadow-[0_22px_55px_rgba(255,107,26,0.12)]"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#FF6B1A]/35 bg-[#FF6B1A]/15 text-[#FF8A47] shadow-[0_0_20px_rgba(255,107,26,0.15)]">
+                      <Icon className="w-4.5 h-4.5" aria-hidden="true" />
+                    </span>
+                    <div className="space-y-1">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-orange-200/75">
+                        {item.label}
+                      </p>
+                      <h3 className="text-base font-semibold text-white group-hover:text-orange-100 transition-colors">
+                        {item.value}
+                      </h3>
+                      <p className="text-xs sm:text-[13px] leading-relaxed text-zinc-400">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

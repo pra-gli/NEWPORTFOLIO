@@ -1,0 +1,190 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Download, Mail, MapPin, Quote } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './BrandIcons';
+import { portfolioData } from '../data/portfolioData';
+import CVModal from './CVModal';
+import FramelessPortrait from './FramelessPortrait';
+
+export default function Hero() {
+  const [cvModalOpen, setCvModalOpen] = useState(false);
+  const { personal } = portfolioData;
+
+  const handleCVClick = () => {
+    if (personal.cvUrl) {
+      const link = document.createElement('a');
+      link.href = personal.cvUrl;
+      link.download = 'CV.pdf';
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } else {
+      setCvModalOpen(true);
+    }
+  };
+
+  return (
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden bg-gradient-to-br from-[#1C0B04] via-[#0D0603] to-[#07080C]"
+    >
+      {/* Warm Orange Luxury Ambient Lighting */}
+      <div
+        className="pointer-events-none absolute -top-24 right-[-6%] h-[560px] w-[680px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,107,26,0.24),rgba(234,88,12,0.09)_46%,transparent_72%)] blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-10 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(180,68,14,0.16),transparent_70%)] blur-3xl"
+        aria-hidden="true"
+      />
+
+      {/* Seamless Bottom Transition Into Existing Obsidian Sections */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#07080C]"
+        aria-hidden="true"
+      />
+
+      {/* Subtle Bottom-Left Decorative Orange Lightning Accent */}
+      <svg
+        viewBox="0 0 80 120"
+        aria-hidden="true"
+        className="pointer-events-none hidden xl:block absolute bottom-12 -left-4 w-16 h-24 opacity-40 -rotate-12 drop-shadow-[0_12px_28px_rgba(255,107,26,0.35)]"
+      >
+        <path
+          d="M46 6 L16 62 H38 L28 114 L66 52 H44 Z"
+          fill="#FF6B1A"
+        />
+      </svg>
+
+      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 w-full">
+        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-8 items-center">
+          {/* Left Column: Introduction, Headings, CTAs & Glass Statement Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-6"
+          >
+            {/* Small Introduction & Main Heading */}
+            <div className="space-y-2.5">
+              <p className="text-base sm:text-lg font-medium text-zinc-200">
+                Hello, I&apos;m{' '}
+                <span className="font-semibold tracking-wide text-[#FF7A2F]">
+                  {personal.name}
+                </span>
+              </p>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.03em] leading-[1.05] text-white">
+                Web Developer
+              </h1>
+
+              <p className="text-sm sm:text-base font-medium text-orange-200/80 pt-0.5">
+                {personal.title}
+              </p>
+
+              <p className="max-w-lg text-sm sm:text-[15px] leading-relaxed text-zinc-300/90 pt-1">
+                {personal.heroDescription}
+              </p>
+            </div>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FF7A2F] to-[#EA580C] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(255,107,26,0.35)] transition-all hover:brightness-110 hover:-translate-y-0.5"
+              >
+                Hire Me
+                <ArrowRight
+                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCVClick}
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#1B100A]/80 px-6 py-3 text-sm font-medium text-zinc-100 backdrop-blur-md transition-all hover:border-[#FF6B1A]/50 hover:bg-[#FF6B1A]/15 hover:-translate-y-0.5"
+              >
+                <Download className="w-4 h-4 text-[#FF7A2F]" aria-hidden="true" />
+                Download Resume
+              </button>
+            </div>
+
+            {/* Social Links & Location */}
+            <div className="flex flex-wrap items-center gap-2.5" aria-label="Social Links">
+              <a
+                href={personal.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub Profile"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#160D08]/80 text-zinc-300 transition-all hover:border-[#FF6B1A]/55 hover:text-white hover:-translate-y-0.5"
+              >
+                <GithubIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={personal.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#160D08]/80 text-zinc-300 transition-all hover:border-[#FF6B1A]/55 hover:text-white hover:-translate-y-0.5"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={`mailto:${personal.email}`}
+                title={`Email ${personal.email}`}
+                aria-label={`Email ${personal.email}`}
+                className="inline-flex h-9 items-center gap-2 rounded-full border border-white/12 bg-[#160D08]/80 px-3.5 text-xs font-medium text-zinc-200 transition-all hover:border-[#FF6B1A]/55 hover:text-white hover:-translate-y-0.5"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#FF7A2F] shrink-0" aria-hidden="true" />
+                <span>{personal.email}</span>
+              </a>
+              <span className="ml-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
+                <MapPin className="w-3.5 h-3.5 text-[#FF7A2F]" aria-hidden="true" />
+                {personal.location}
+              </span>
+            </div>
+
+            {/* Glass Introduction Card (matching reference composition) */}
+            <div className="pt-2">
+              <div className="max-w-md rounded-2xl border border-orange-500/15 bg-gradient-to-br from-white/[0.06] to-white/[0.015] p-5 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+                <Quote className="w-5 h-5 text-[#FF7A2F] mb-2.5" aria-hidden="true" />
+                <p className="text-xs sm:text-[13px] leading-relaxed text-zinc-300">
+                  Turning Curiosity Into Intelligent Solutions—combining web foundations with
+                  Python, Data Science, and Machine Learning exploration.
+                </p>
+
+                <div className="mt-4 pt-3.5 border-t border-white/[0.08] flex items-center gap-3">
+                  <img
+                    src={personal.profileImage || '/profile-cutout.png'}
+                    alt=""
+                    aria-hidden="true"
+                    className="h-8 w-8 rounded-full object-cover object-top bg-[#1C0D06] border border-orange-400/30"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-white truncate">
+                      {personal.name}
+                    </p>
+                    <p className="font-mono text-[10px] text-zinc-400 truncate">
+                      BIT Student · Himalayan Whitehouse International College
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Transparent Cutout Portrait with Warm Orange Glow & Floating Tech Icons */}
+          <FramelessPortrait
+            src={personal.profileImage || '/profile-cutout.png'}
+            alt={`${personal.name} — ${personal.title}`}
+          />
+        </div>
+      </div>
+
+      <CVModal isOpen={cvModalOpen} onClose={() => setCvModalOpen(false)} />
+    </section>
+  );
+}
