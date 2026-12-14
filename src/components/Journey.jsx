@@ -8,7 +8,7 @@ export default function Journey() {
   return (
     <section
       id="experience"
-      className="relative py-24 sm:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#120804] to-[#07080C] overflow-hidden"
+      className="relative py-18 sm:py-24 lg:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#120804] to-[#07080C] overflow-hidden"
     >
       {/* Warm Atmospheric Glow */}
       <div
@@ -16,7 +16,7 @@ export default function Journey() {
         className="pointer-events-none absolute bottom-10 -left-24 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,107,26,0.12),transparent_70%)] blur-3xl"
       />
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={journey.eyebrow}
           heading={journey.heading}
@@ -24,7 +24,7 @@ export default function Journey() {
           accent="orange"
         />
 
-        <div className="mt-12 grid md:grid-cols-2 gap-6">
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {journey.milestones.map((item, idx) => (
             <motion.article
               key={item.index}
@@ -32,7 +32,7 @@ export default function Journey() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.45, delay: idx * 0.07, ease: 'easeOut' }}
-              className="group relative overflow-hidden rounded-3xl border border-orange-500/15 bg-gradient-to-br from-[#1C0E08]/75 via-[#120905]/80 to-[#0A0604]/90 p-6 sm:p-8 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#FF7A2F]/45 hover:shadow-[0_24px_60px_rgba(255,107,26,0.14)]"
+              className="min-w-0 group relative overflow-hidden rounded-3xl border border-orange-500/15 bg-gradient-to-br from-[#1C0E08]/75 via-[#120905]/80 to-[#0A0604]/90 p-5 sm:p-8 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#FF7A2F]/45 hover:shadow-[0_24px_60px_rgba(255,107,26,0.14)]"
             >
               {/* Subtle Corner Glow on Hover */}
               <div

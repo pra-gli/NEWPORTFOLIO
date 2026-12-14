@@ -73,7 +73,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative py-24 sm:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#130905] to-[#07080C] overflow-hidden"
+      className="relative py-18 sm:py-24 lg:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#130905] to-[#07080C] overflow-hidden"
     >
       {/* Subtle Warm Ambient Halo */}
       <div
@@ -81,7 +81,7 @@ export default function Skills() {
         className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 h-[340px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,107,26,0.10),transparent_70%)] blur-3xl"
       />
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <SectionHeader
             eyebrow={skills.eyebrow}
@@ -91,7 +91,7 @@ export default function Skills() {
           />
 
           {/* Stage Legend */}
-          <div className="flex flex-wrap items-center gap-4 rounded-full border border-orange-500/15 bg-[#160D08]/85 px-4 py-2.5 text-xs text-zinc-300 backdrop-blur-md">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl sm:rounded-full border border-orange-500/15 bg-[#160D08]/85 px-4 py-2.5 text-xs text-zinc-300 backdrop-blur-md">
             <span className="inline-flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#FF7A2F]" aria-hidden="true" />
               Practiced (3/3)
@@ -109,7 +109,7 @@ export default function Skills() {
 
         {/* Interactive Domain Filter Pills */}
         <div
-          className="mt-10 flex flex-wrap gap-2"
+          className="mt-8 sm:mt-10 flex flex-wrap gap-2"
           role="tablist"
           aria-label="Filter skills by domain"
         >
@@ -122,7 +122,7 @@ export default function Skills() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedDomain(domain)}
-                className={`rounded-full px-4 py-1.5 text-xs sm:text-[13px] font-medium transition-all ${
+                className={`touch-manipulation min-h-[38px] rounded-full px-4 py-1.5 text-xs sm:text-[13px] font-medium transition-all ${
                   active
                     ? 'bg-gradient-to-r from-[#FF7A2F] to-[#EA580C] text-white shadow-[0_8px_24px_rgba(255,107,26,0.28)]'
                     : 'border border-white/[0.09] bg-[#140B07]/85 text-zinc-300 hover:border-[#FF6B1A]/40 hover:text-white'
@@ -135,7 +135,7 @@ export default function Skills() {
         </div>
 
         {/* Three-Tier Stage Columns */}
-        <div className="mt-8 grid lg:grid-cols-3 gap-6">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {groupedByStage.map((group, groupIdx) => {
             const style = STAGE_STYLES[group.id];
             return (
@@ -145,7 +145,7 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.45, delay: groupIdx * 0.08 }}
-                className="relative overflow-hidden rounded-3xl border border-orange-500/15 bg-gradient-to-br from-[#1C0E08]/75 via-[#120905]/80 to-[#0A0604]/90 p-5 sm:p-6 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col transition-colors hover:border-[#FF7A2F]/35"
+                className="min-w-0 relative overflow-hidden rounded-3xl border border-orange-500/15 bg-gradient-to-br from-[#1C0E08]/75 via-[#120905]/80 to-[#0A0604]/90 p-5 sm:p-6 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] flex flex-col transition-colors hover:border-[#FF7A2F]/35"
               >
                 {/* Top Warm Edge Accent */}
                 <div

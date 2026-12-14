@@ -9,7 +9,7 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="relative py-24 sm:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#100805] to-[#07080C] overflow-hidden"
+      className="relative py-18 sm:py-24 lg:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#100805] to-[#07080C] overflow-hidden"
     >
       {/* Subtle Warm Ambient Glow */}
       <div
@@ -17,7 +17,7 @@ export default function Education() {
         className="pointer-events-none absolute top-1/2 -right-24 -translate-y-1/2 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,107,26,0.12),transparent_70%)] blur-3xl"
       />
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow={education.eyebrow}
           heading={education.heading}
@@ -26,7 +26,7 @@ export default function Education() {
         />
 
         {/* Educational Timeline */}
-        <div className="mt-12 relative pl-7 sm:pl-10 border-l border-[#FF7A2F]/30 space-y-8">
+        <div className="mt-10 sm:mt-12 relative pl-6 sm:pl-10 border-l border-[#FF7A2F]/30 space-y-8">
           {education.entries.map((entry, idx) => (
             <motion.article
               key={idx}
@@ -34,7 +34,7 @@ export default function Education() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.45, ease: 'easeOut' }}
-              className="group relative rounded-3xl border border-orange-500/15 bg-gradient-to-br from-[#1C0E08]/80 via-[#120905]/85 to-[#0A0604]/90 p-6 sm:p-8 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF7A2F]/40 hover:shadow-[0_24px_60px_rgba(255,107,26,0.14)]"
+              className="group relative rounded-3xl border border-orange-500/15 bg-gradient-to-br from-[#1C0E08]/80 via-[#120905]/85 to-[#0A0604]/90 p-5 sm:p-8 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF7A2F]/40 hover:shadow-[0_24px_60px_rgba(255,107,26,0.14)]"
             >
               {/* Subtle Corner Warm Highlight */}
               <div
@@ -44,7 +44,7 @@ export default function Education() {
 
               {/* Timeline Node Marker */}
               <span
-                className="absolute -left-[37px] sm:-left-[49px] top-7 flex h-5 w-5 items-center justify-center rounded-full border border-[#FF7A2F]/70 bg-[#1A0B04] shadow-[0_0_16px_rgba(255,107,26,0.45)]"
+                className="absolute -left-[34.5px] sm:-left-[50.5px] top-7 flex h-5 w-5 items-center justify-center rounded-full border border-[#FF7A2F]/70 bg-[#1A0B04] shadow-[0_0_16px_rgba(255,107,26,0.45)]"
                 aria-hidden="true"
               >
                 <span className="h-2 w-2 rounded-full bg-[#FF7A2F]" />

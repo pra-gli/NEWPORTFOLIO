@@ -14,7 +14,7 @@ export default function SectionHeader({ eyebrow, heading, subtitle, accent = 'bl
       <p className={`font-mono text-xs uppercase tracking-[0.18em] ${eyebrowColor}`}>
         {eyebrow}
       </p>
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.025em] text-white">
+      <h2 className="text-[clamp(1.6rem,4.5vw,2.25rem)] font-semibold tracking-[-0.025em] leading-[1.15] text-white">
         {heading}
       </h2>
       {subtitle && (

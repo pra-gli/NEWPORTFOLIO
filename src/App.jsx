@@ -13,7 +13,7 @@ import BackToTop from './components/BackToTop';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#07080C] text-[#F3F4F6] flex flex-col">
+      <div className="min-h-screen bg-[#07080C] text-[#F3F4F6] flex flex-col overflow-x-clip">
         {/* Skip to Main Content for Keyboard / Screen Reader Accessibility */}
         <a
           href="#main-content"

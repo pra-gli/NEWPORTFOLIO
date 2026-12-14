@@ -18,7 +18,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative py-24 sm:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#130905] to-[#07080C] overflow-hidden"
+      className="relative py-18 sm:py-24 lg:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#130905] to-[#07080C] overflow-hidden"
     >
       {/* Warm Ambient Top-Right Glow */}
       <div
@@ -26,7 +26,7 @@ export default function Projects() {
         className="pointer-events-none absolute top-16 -right-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,107,26,0.13),transparent_70%)] blur-3xl"
       />
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <SectionHeader
             eyebrow={projects.eyebrow}
@@ -49,7 +49,7 @@ export default function Projects() {
 
         {/* Category Filter Tabs */}
         <div
-          className="mt-10 flex flex-wrap gap-2"
+          className="mt-8 sm:mt-10 flex flex-wrap gap-2"
           role="tablist"
           aria-label="Filter projects by category"
         >
@@ -62,7 +62,7 @@ export default function Projects() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(category)}
-                className={`rounded-full px-4 py-1.5 text-xs sm:text-[13px] font-medium transition-all ${
+                className={`touch-manipulation min-h-[38px] rounded-full px-4 py-1.5 text-xs sm:text-[13px] font-medium transition-all ${
                   active
                     ? 'bg-gradient-to-r from-[#FF7A2F] to-[#EA580C] text-white shadow-[0_8px_24px_rgba(255,107,26,0.28)]'
                     : 'border border-white/[0.09] bg-[#140B07]/85 text-zinc-300 hover:border-[#FF6B1A]/40 hover:text-white'
@@ -75,7 +75,7 @@ export default function Projects() {
         </div>
 
         {/* Project Cards Grid */}
-        <motion.div layout className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div layout className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.article
@@ -85,7 +85,7 @@ export default function Projects() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.97, y: 8 }}
                 transition={{ duration: 0.28, ease: 'easeOut' }}
-                className="group rounded-3xl border border-orange-500/15 bg-gradient-to-br from-[#1C0E08]/75 via-[#120905]/80 to-[#0A0604]/90 backdrop-blur-xl overflow-hidden flex flex-col h-full shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#FF7A2F]/45 hover:shadow-[0_24px_60px_rgba(255,107,26,0.14)]"
+                className="min-w-0 group rounded-3xl border border-orange-500/15 bg-gradient-to-br from-[#1C0E08]/75 via-[#120905]/80 to-[#0A0604]/90 backdrop-blur-xl overflow-hidden flex flex-col h-full shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#FF7A2F]/45 hover:shadow-[0_24px_60px_rgba(255,107,26,0.14)]"
               >
                 {/* Thumbnail */}
                 <div className="relative h-44 border-b border-orange-500/10 overflow-hidden shrink-0">

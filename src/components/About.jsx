@@ -11,7 +11,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#120804] to-[#07080C] overflow-hidden"
+      className="relative py-18 sm:py-24 lg:py-32 border-t border-orange-500/[0.1] bg-gradient-to-b from-[#07080C] via-[#120804] to-[#07080C] overflow-hidden"
     >
       {/* Subtle Warm Ambient Glow */}
       <div
@@ -19,17 +19,17 @@ export default function About() {
         className="pointer-events-none absolute top-20 -left-24 h-[380px] w-[380px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,107,26,0.12),transparent_70%)] blur-3xl"
       />
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeader eyebrow={about.eyebrow} heading={about.heading} accent="orange" />
 
-        <div className="mt-12 grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Narrative Bio */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="lg:col-span-7 space-y-5 text-[15px] sm:text-base leading-[1.78] text-zinc-300"
+            className="min-w-0 lg:col-span-7 space-y-5 text-[15px] sm:text-base leading-[1.78] text-zinc-300"
           >
             {about.paragraphs.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
@@ -50,7 +50,7 @@ export default function About() {
           </motion.div>
 
           {/* Structured Highlights */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="min-w-0 lg:col-span-5 space-y-4">
             {about.highlights.map((item, idx) => {
               const Icon = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length];
               return (

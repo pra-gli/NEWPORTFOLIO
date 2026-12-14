@@ -102,9 +102,9 @@ export default function FramelessPortrait({ src, alt }) {
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
       style={{ perspective: 1000 }}
-      className="relative flex items-center justify-center lg:justify-end w-full select-none"
+      className="relative min-w-0 flex items-center justify-center lg:justify-end w-full select-none"
     >
-      <div className="relative w-full max-w-[440px] lg:max-w-[520px] aspect-[4/4.5]">
+      <div className="relative w-full max-w-[min(86vw,340px)] sm:max-w-[420px] md:max-w-[460px] lg:max-w-[520px] aspect-[4/4.5]">
         {/* Warm Orange Ambient Lighting & Concentric Circular Outlines */}
         <motion.div
           aria-hidden="true"
@@ -169,7 +169,7 @@ export default function FramelessPortrait({ src, alt }) {
             className={`pointer-events-none absolute z-20 ${badge.position}`}
           >
             <div
-              className={`flex h-10 min-w-[44px] sm:h-11 sm:min-w-[48px] px-2.5 items-center justify-center rounded-xl border backdrop-blur-md shadow-[0_12px_28px_rgba(0,0,0,0.5)] font-mono text-[11px] font-bold tracking-tight ${badge.tilt} ${badge.color}`}
+              className={`flex h-8 min-w-[36px] sm:h-11 sm:min-w-[48px] px-2 sm:px-2.5 items-center justify-center rounded-xl border backdrop-blur-md shadow-[0_12px_28px_rgba(0,0,0,0.5)] font-mono text-[10px] sm:text-[11px] font-bold tracking-tight ${badge.tilt} ${badge.color}`}
             >
               {badge.short}
             </div>

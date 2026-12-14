@@ -28,7 +28,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden bg-gradient-to-br from-[#1C0B04] via-[#0D0603] to-[#07080C]"
+      className="relative min-h-[100dvh] flex items-center pt-22 pb-14 sm:pt-28 sm:pb-20 overflow-hidden bg-gradient-to-br from-[#1C0B04] via-[#0D0603] to-[#07080C]"
     >
       {/* Warm Orange Luxury Ambient Lighting */}
       <div
@@ -58,29 +58,29 @@ export default function Hero() {
         />
       </svg>
 
-      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 w-full">
-        <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-8 items-center">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-8 items-center">
           {/* Left Column: Introduction, Headings, CTAs & Glass Statement Card */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-6"
+            className="min-w-0 space-y-5 sm:space-y-6"
           >
             {/* Small Introduction & Main Heading */}
             <div className="space-y-2.5">
-              <p className="text-base sm:text-lg font-medium text-zinc-200">
+              <p className="text-sm sm:text-lg font-medium text-zinc-200">
                 Hello, I&apos;m{' '}
                 <span className="font-semibold tracking-wide text-[#FF7A2F]">
                   {personal.name}
                 </span>
               </p>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.03em] leading-[1.05] text-white">
+              <h1 className="text-[clamp(2.25rem,8vw,3.75rem)] font-bold tracking-[-0.03em] leading-[1.05] text-white">
                 Web Developer
               </h1>
 
-              <p className="text-sm sm:text-base font-medium text-orange-200/80 pt-0.5">
+              <p className="text-xs sm:text-base font-medium text-orange-200/80 pt-0.5 leading-relaxed">
                 {personal.title}
               </p>
 
@@ -90,10 +90,10 @@ export default function Hero() {
             </div>
 
             {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FF7A2F] to-[#EA580C] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(255,107,26,0.35)] transition-all hover:brightness-110 hover:-translate-y-0.5"
+                className="touch-manipulation group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF7A2F] to-[#EA580C] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(255,107,26,0.35)] transition-all hover:brightness-110 hover:-translate-y-0.5"
               >
                 Hire Me
                 <ArrowRight
@@ -105,7 +105,7 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={handleCVClick}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#1B100A]/80 px-6 py-3 text-sm font-medium text-zinc-100 backdrop-blur-md transition-all hover:border-[#FF6B1A]/50 hover:bg-[#FF6B1A]/15 hover:-translate-y-0.5"
+                className="touch-manipulation inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/15 bg-[#1B100A]/80 px-6 py-3 text-sm font-medium text-zinc-100 backdrop-blur-md transition-all hover:border-[#FF6B1A]/50 hover:bg-[#FF6B1A]/15 hover:-translate-y-0.5"
               >
                 <Download className="w-4 h-4 text-[#FF7A2F]" aria-hidden="true" />
                 Download Resume
@@ -119,7 +119,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#160D08]/80 text-zinc-300 transition-all hover:border-[#FF6B1A]/55 hover:text-white hover:-translate-y-0.5"
+                className="touch-manipulation inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/12 bg-[#160D08]/80 text-zinc-300 transition-all hover:border-[#FF6B1A]/55 hover:text-white hover:-translate-y-0.5"
               >
                 <GithubIcon className="w-4 h-4" />
               </a>
@@ -128,7 +128,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/12 bg-[#160D08]/80 text-zinc-300 transition-all hover:border-[#FF6B1A]/55 hover:text-white hover:-translate-y-0.5"
+                className="touch-manipulation inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/12 bg-[#160D08]/80 text-zinc-300 transition-all hover:border-[#FF6B1A]/55 hover:text-white hover:-translate-y-0.5"
               >
                 <LinkedinIcon className="w-4 h-4" />
               </a>
@@ -136,12 +136,12 @@ export default function Hero() {
                 href={`mailto:${personal.email}`}
                 title={`Email ${personal.email}`}
                 aria-label={`Email ${personal.email}`}
-                className="inline-flex h-9 items-center gap-2 rounded-full border border-white/12 bg-[#160D08]/80 px-3.5 text-xs font-medium text-zinc-200 transition-all hover:border-[#FF6B1A]/55 hover:text-white hover:-translate-y-0.5"
+                className="touch-manipulation inline-flex max-w-full min-w-0 h-10 sm:h-9 items-center gap-2 rounded-full border border-white/12 bg-[#160D08]/80 px-3.5 text-xs font-medium text-zinc-200 transition-all hover:border-[#FF6B1A]/55 hover:text-white hover:-translate-y-0.5"
               >
                 <Mail className="w-3.5 h-3.5 text-[#FF7A2F] shrink-0" aria-hidden="true" />
-                <span>{personal.email}</span>
+                <span className="truncate">{personal.email}</span>
               </a>
-              <span className="ml-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400">
                 <MapPin className="w-3.5 h-3.5 text-[#FF7A2F]" aria-hidden="true" />
                 {personal.location}
               </span>
@@ -149,7 +149,7 @@ export default function Hero() {
 
             {/* Glass Introduction Card (matching reference composition) */}
             <div className="pt-2">
-              <div className="max-w-md rounded-2xl border border-orange-500/15 bg-gradient-to-br from-white/[0.06] to-white/[0.015] p-5 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+              <div className="max-w-md rounded-3xl border border-orange-500/15 bg-gradient-to-br from-white/[0.06] to-white/[0.015] p-4 sm:p-5 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
                 <Quote className="w-5 h-5 text-[#FF7A2F] mb-2.5" aria-hidden="true" />
                 <p className="text-xs sm:text-[13px] leading-relaxed text-zinc-300">
                   Turning Curiosity Into Intelligent Solutions—combining web foundations with

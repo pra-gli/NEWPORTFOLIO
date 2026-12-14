@@ -18,6 +18,11 @@
     color: #F3F4F6;
     font-family: var(--font-sans);
     scroll-padding-top: 4.75rem;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   /* Custom refined scrollbar */
