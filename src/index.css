@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -12,13 +15,54 @@
   --color-accent-violet: #8B5CF6;
 }
 
+/* Static CSS variables (no inherited @property per-frame DOM style recalculation) */
+:root,
+html.dark {
+  --theme-canvas: #07080C;
+  --theme-hero-from: #1C0B04;
+  --theme-hero-via: #0D0603;
+  --theme-sec-via: #120804;
+  --theme-sec-alt-via: #130905;
+  --theme-edu-via: #100805;
+  --theme-contact-to: #060504;
+  --theme-card-from: rgba(28, 14, 8, 0.78);
+  --theme-card-via: rgba(18, 9, 5, 0.82);
+  --theme-card-to: rgba(10, 6, 4, 0.9);
+  --theme-quote-from: rgba(255, 255, 255, 0.06);
+  --theme-quote-to: rgba(255, 255, 255, 0.015);
+}
+
+html.light {
+  --theme-canvas: #FAF6F1;
+  --theme-hero-from: #FDF7EF;
+  --theme-hero-via: #F9EFE3;
+  --theme-sec-via: #F5ECE2;
+  --theme-sec-alt-via: #F3E9DD;
+  --theme-edu-via: #F3E9DD;
+  --theme-contact-to: #EFE4D6;
+  --theme-card-from: rgba(255, 255, 255, 0.95);
+  --theme-card-via: rgba(252, 247, 240, 0.95);
+  --theme-card-to: rgba(247, 239, 229, 0.95);
+  --theme-quote-from: rgba(255, 255, 255, 0.9);
+  --theme-quote-to: rgba(250, 243, 234, 0.9);
+}
+
 @layer base {
   html {
-    background-color: #07080C;
+    background-color: var(--theme-canvas);
     color: #F3F4F6;
     font-family: var(--font-sans);
     scroll-padding-top: 4.75rem;
     overflow-x: clip;
+  }
+
+  html.light {
+    color: #1C120C;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -32,9 +76,15 @@
   ::-webkit-scrollbar-track {
     background: #07080C;
   }
+  html.light ::-webkit-scrollbar-track {
+    background: #F4EDE4;
+  }
   ::-webkit-scrollbar-thumb {
     background: rgba(148, 155, 168, 0.22);
     border-radius: 9999px;
+  }
+  html.light ::-webkit-scrollbar-thumb {
+    background: rgba(120, 72, 42, 0.24);
   }
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 122, 47, 0.55);
@@ -46,6 +96,55 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
+  html.light :focus-visible {
+    outline-color: #C2410C;
+  }
+}
+
+/* Single GPU-composited cross-fade across all surfaces, gradients, text, and blurs */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  html.theme-fallback-switching * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Fallback transition only for browsers without View Transitions API */
+html.theme-fallback-switching :is(body, section, header, footer, article, h1, h2, h3, p, a, span, button, input, textarea, label) {
+  transition-property: background-color, color, border-color, box-shadow;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Section & card gradient backgrounds */
+.bg-theme-hero {
+  background-image: linear-gradient(to bottom right, var(--theme-hero-from), var(--theme-hero-via), var(--theme-canvas));
+}
+.bg-theme-section {
+  background-image: linear-gradient(to bottom, var(--theme-canvas), var(--theme-sec-via), var(--theme-canvas));
+}
+.bg-theme-section-alt {
+  background-image: linear-gradient(to bottom, var(--theme-canvas), var(--theme-sec-alt-via), var(--theme-canvas));
+}
+.bg-theme-section-edu {
+  background-image: linear-gradient(to bottom, var(--theme-canvas), var(--theme-edu-via), var(--theme-canvas));
+}
+.bg-theme-section-contact {
+  background-image: linear-gradient(to bottom, var(--theme-canvas), var(--theme-sec-via), var(--theme-contact-to));
+}
+.bg-theme-card {
+  background-image: linear-gradient(to bottom right, var(--theme-card-from), var(--theme-card-via), var(--theme-card-to));
+}
+.bg-theme-quote {
+  background-image: linear-gradient(to bottom right, var(--theme-quote-from), var(--theme-quote-to));
 }
 
 /* Subtle architectural dot grid for editorial depth */
@@ -53,10 +152,6 @@
   background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 28px 28px;
 }
-
-/* Subtle glass card surface */
-.glass-surface {
-  background: linear-gradient(180deg, rgba(18, 22, 32, 0.78) 0%, rgba(11, 14, 21, 0.72) 100%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+html.light .bg-subtle-grid {
+  background-image: radial-gradient(rgba(120, 53, 15, 0.08) 1px, transparent 1px);
 }

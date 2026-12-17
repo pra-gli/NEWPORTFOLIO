@@ -12,7 +12,8 @@ const TECH_ORBIT_BADGES = [
     id: 'html',
     label: 'HTML5',
     short: 'HTML',
-    color: 'text-[#FF7A2F] border-[#FF6B1A]/35 bg-[#1D0F08]/90',
+    color:
+      'text-[#FF7A2F] border-[#FF6B1A]/35 bg-[#1D0F08]/90 light:text-[#C2410C] light:border-orange-400/45 light:bg-white/90',
     position: 'top-[22%] left-[2%] sm:left-[5%]',
     tilt: '-rotate-12',
     duration: 5.6,
@@ -22,7 +23,8 @@ const TECH_ORBIT_BADGES = [
     id: 'css',
     label: 'CSS3',
     short: 'CSS',
-    color: 'text-sky-300 border-sky-400/30 bg-[#12101A]/90',
+    color:
+      'text-sky-300 border-sky-400/30 bg-[#12101A]/90 light:text-sky-700 light:border-sky-500/35 light:bg-white/90',
     position: 'top-[40%] -left-[2%] sm:left-[0%]',
     tilt: 'rotate-6',
     duration: 6.4,
@@ -32,7 +34,8 @@ const TECH_ORBIT_BADGES = [
     id: 'js',
     label: 'JavaScript',
     short: 'JS',
-    color: 'text-amber-300 border-amber-400/35 bg-[#1D1408]/90',
+    color:
+      'text-amber-300 border-amber-400/35 bg-[#1D1408]/90 light:text-amber-700 light:border-amber-500/40 light:bg-white/90',
     position: 'top-[58%] left-[1%] sm:left-[3%]',
     tilt: '-rotate-6',
     duration: 6.0,
@@ -42,7 +45,8 @@ const TECH_ORBIT_BADGES = [
     id: 'react',
     label: 'React',
     short: 'React',
-    color: 'text-cyan-300 border-cyan-400/30 bg-[#11151B]/90',
+    color:
+      'text-cyan-300 border-cyan-400/30 bg-[#11151B]/90 light:text-cyan-700 light:border-cyan-500/35 light:bg-white/90',
     position: 'bottom-[20%] left-[8%] sm:left-[10%]',
     tilt: 'rotate-12',
     duration: 6.8,
@@ -52,7 +56,8 @@ const TECH_ORBIT_BADGES = [
     id: 'node',
     label: 'Node.js & Python',
     short: 'Py / Node',
-    color: 'text-emerald-300 border-emerald-400/30 bg-[#101812]/90',
+    color:
+      'text-emerald-300 border-emerald-400/30 bg-[#101812]/90 light:text-emerald-700 light:border-emerald-500/35 light:bg-white/90',
     position: 'top-[16%] right-[4%] sm:right-[6%]',
     tilt: 'rotate-12',
     duration: 7.2,
@@ -119,13 +124,13 @@ export default function FramelessPortrait({ src, alt }) {
                 : { scale: [1, 1.07, 1], opacity: [0.7, 0.95, 0.7] }
             }
             transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_54%_42%,rgba(255,107,26,0.28),rgba(234,88,12,0.14)_44%,transparent_72%)] blur-3xl"
+            className="absolute -inset-6 rounded-full bg-[radial-gradient(circle_at_54%_42%,rgba(255,107,26,0.28),rgba(234,88,12,0.14)_44%,transparent_72%)] light:bg-[radial-gradient(circle_at_54%_42%,rgba(234,88,12,0.22),rgba(251,146,60,0.12)_44%,transparent_72%)] blur-3xl"
           />
 
           {/* Subtle Concentric Circular Outlines */}
-          <div className="absolute h-[74%] w-[74%] rounded-full border border-[#FF7A2F]/[0.16]" />
-          <div className="absolute h-[94%] w-[94%] rounded-full border border-white/[0.06]" />
-          <div className="hidden sm:block absolute h-[114%] w-[114%] rounded-full border border-[#FF6B1A]/[0.07]" />
+          <div className="absolute h-[74%] w-[74%] rounded-full border border-[#FF7A2F]/[0.16] light:border-[#C2410C]/20" />
+          <div className="absolute h-[94%] w-[94%] rounded-full border border-white/[0.06] light:border-orange-950/10" />
+          <div className="hidden sm:block absolute h-[114%] w-[114%] rounded-full border border-[#FF6B1A]/[0.07] light:border-[#EA580C]/10" />
         </motion.div>
 
         {/* Subtle 3D Orange Lightning Decorative Accents */}
@@ -169,7 +174,7 @@ export default function FramelessPortrait({ src, alt }) {
             className={`pointer-events-none absolute z-20 ${badge.position}`}
           >
             <div
-              className={`flex h-8 min-w-[36px] sm:h-11 sm:min-w-[48px] px-2 sm:px-2.5 items-center justify-center rounded-xl border backdrop-blur-md shadow-[0_12px_28px_rgba(0,0,0,0.5)] font-mono text-[10px] sm:text-[11px] font-bold tracking-tight ${badge.tilt} ${badge.color}`}
+              className={`flex h-8 min-w-[36px] sm:h-11 sm:min-w-[48px] px-2 sm:px-2.5 items-center justify-center rounded-xl border backdrop-blur-md shadow-[0_12px_28px_rgba(0,0,0,0.5)] light:shadow-[0_10px_24px_rgba(42,22,10,0.12)] font-mono text-[10px] sm:text-[11px] font-bold tracking-tight ${badge.tilt} ${badge.color}`}
             >
               {badge.short}
             </div>
@@ -205,7 +210,7 @@ export default function FramelessPortrait({ src, alt }) {
             <img
               src={src}
               alt={alt}
-              className="h-full w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.75)]"
+              className="h-full w-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.75)] light:drop-shadow-[0_20px_42px_rgba(42,22,10,0.18)]"
             />
           </motion.div>
         </motion.div>

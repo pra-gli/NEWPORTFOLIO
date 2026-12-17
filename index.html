@@ -15,6 +15,20 @@
     />
     <meta name="author" content="PRAKASH ROKAYA" />
     <meta name="theme-color" content="#07080C" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(theme);
+          root.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#FAF6F1' : '#07080C');
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Open Graph / Social Metadata -->
     <meta property="og:type" content="website" />
@@ -32,7 +46,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#07080C] text-[#F3F4F6] antialiased selection:bg-blue-500/30 selection:text-blue-100">
+  <body class="bg-[#07080C] text-[#F3F4F6] light:bg-[#FAF6F1] light:text-[#1C120C] antialiased selection:bg-orange-500/30 selection:text-orange-100 light:selection:text-orange-950">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

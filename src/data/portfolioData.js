@@ -216,8 +216,30 @@ export const portfolioData = {
     heading: 'Selected GitHub Projects',
     subtitle:
       'Genuine repositories from my public GitHub profile spanning systems programming, IoT hardware automation, and frontend web development.',
-    categories: ['All Projects', 'C++ & Systems', 'IoT & Hardware', 'Web Development'],
+    categories: ['All Projects', 'AI & Machine Learning', 'C++ & Systems', 'IoT & Hardware', 'Web Development'],
     items: [
+      {
+        id: 'flood-detection-system',
+        title: 'Flood Detection System',
+        category: 'AI & Machine Learning',
+        description:
+          'A flood detection and monitoring system designed to analyze hydrological data, predict flood risks, and support early warning and monitoring.',
+        technologies: ['Python', 'FastAPI', 'scikit-learn', 'Pandas', 'SQLAlchemy', 'HTML5', 'CSS3', 'JavaScript'],
+        githubUrl: 'https://github.com/pra-gli/FLOODDETECTINGSYSTEM',
+        demoUrl: '',
+        visualType: 'flood',
+      },
+      {
+        id: 'ordering-management-system',
+        title: 'Ordering Management System',
+        category: 'Web Development',
+        description:
+          'Web-based Ordering Management System project repository (currently private or unavailable for public inspection on GitHub).',
+        technologies: ['Web Development'],
+        githubUrl: 'https://github.com/pra-gli/Ordering-Management-System',
+        demoUrl: '',
+        visualType: 'ordering',
+      },
       {
         id: 'voting-management-system',
         title: 'Voting Management System',
